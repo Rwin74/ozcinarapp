@@ -5,25 +5,40 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const primaryRed = '#FF6B6B'; // Softer, sweeter red
+const primaryOrange = '#FFA07A'; // Warm, soft orange
+const softBackground = '#F7F9FC'; // Very light bluish-grey for depth
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: '#2D3748', // Softer black/grey
+    textLight: '#718096',
+    background: softBackground,
+    tint: primaryRed,
+    icon: '#A0AEC0',
+    tabIconDefault: '#CBD5E0',
+    tabIconSelected: primaryRed,
+    cardBackground: '#FFFFFF',
+    border: '#EDF2F7', // Very subtle border
+    primary: primaryRed,
+    secondary: primaryOrange,
+    primaryLight: '#FFF5F5',
+    secondaryLight: '#FFFaf0',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: '#F7FAFC',
+    textLight: '#A0AEC0',
+    background: '#1A202C',
+    tint: primaryRed,
+    icon: '#718096',
+    tabIconDefault: '#4A5568',
+    tabIconSelected: primaryRed,
+    cardBackground: '#2D3748',
+    border: '#4A5568',
+    primary: primaryRed,
+    secondary: primaryOrange,
+    primaryLight: '#2D3748',
+    secondaryLight: '#2D3748',
   },
 };
 

@@ -1,98 +1,235 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Dimensions } from 'react-native';
+import { Colors } from '@/constants/theme';
+import { 
+  BookOpen, Target, Clock, Video, 
+  Map, MapPin, Flag, MonitorPlay, AlertTriangle, MessageCircleQuestion 
+} from 'lucide-react-native';
+import { router } from 'expo-router';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const { width } = Dimensions.get('window');
 
-export default function HomeScreen() {
+export default function DashboardScreen() {
+  const theme = Colors.light;
+  
+  // Custom primary color based on Özçınar brand
+  const brandPrimary = '#F24E1E'; 
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.mainContainer}>
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false} bounces={false}>
+        
+        {/* Header - Vibrant Brand Color Background */}
+        <View style={[styles.header, { backgroundColor: brandPrimary }]}>
+          <View style={styles.logoContainer}>
+            <Text style={styles.logoText}>Özçınar</Text>
+            <Text style={styles.logoSubText}>S Ü R Ü C Ü   K U R S U</Text>
+          </View>
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <View style={styles.content}>
+          {/* Haberler Section */}
+          <View style={styles.sectionHeader}>
+            <BookOpen color="#333" size={20} style={{ marginRight: 8 }} />
+            <Text style={styles.sectionTitle}>Haberler</Text>
+          </View>
+          
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.newsContainer} contentContainerStyle={{ paddingHorizontal: 15 }}>
+            <View style={[styles.newsCard, { borderColor: brandPrimary, borderWidth: 2 }]}>
+              <View style={[styles.newsImagePlaceholder, { backgroundColor: '#E2E8F0' }]} />
+              <Text style={styles.newsTitle} numberOfLines={2}>Trafik Eğitimlerinde Simülatör Kullanımı</Text>
+            </View>
+            <View style={styles.newsCard}>
+              <View style={[styles.newsImagePlaceholder, { backgroundColor: '#CBD5E1' }]} />
+              <Text style={styles.newsTitle} numberOfLines={2}>21-22 Şubat Sınav Sonuçları</Text>
+            </View>
+          </ScrollView>
+
+          {/* Quick Menu Grid */}
+          <View style={styles.gridWrapper}>
+            
+            {/* Row 1 */}
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/sinav')}>
+                <Target color="#3B82F6" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Sınav Sonucu Sorgula</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/ders-baslama-tarihleri')}>
+                <Clock color="#F59E0B" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Ders Başlama Tarihleri</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/sinav-tanitim-videolari')}>
+                <Video color="#10B981" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Sınav Tanıtım Videoları</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Row 2 */}
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.card2} onPress={() => router.push('/egitim-alani-konumu')}>
+                <Map color="#6366F1" size={32} strokeWidth={1.5} style={{ marginRight: 10 }} />
+                <Text style={styles.cardTextLeft}>Eğitim Alanı Konumu</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.card2} onPress={() => router.push('/sinav-baslangic-noktasi')}>
+                <MapPin color="#EF4444" size={32} strokeWidth={1.5} style={{ marginRight: 10 }} />
+                <Text style={styles.cardTextLeft}>Sınav Başlangıç Noktası</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Row 3 */}
+            <TouchableOpacity style={styles.card1} onPress={() => router.push('/e-sinav-konumu')}>
+              <Flag color="#3B82F6" size={32} strokeWidth={1.5} style={{ marginRight: 15 }} />
+              <Text style={styles.cardTextLeft}>Elektronik Sınav Yeri (E-Sınav Konumu)</Text>
+            </TouchableOpacity>
+
+            {/* Row 4 */}
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/online-ders-videolari')}>
+                <MonitorPlay color="#3B82F6" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Online Ders Videoları</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/trafik-isaretleri')}>
+                <AlertTriangle color="#EF4444" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Trafik İşaretleri</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.card3} onPress={() => router.push('/sss')}>
+                <MessageCircleQuestion color="#10B981" size={32} strokeWidth={1.5} />
+                <Text style={styles.cardTextCentered}>Sık Sorulan Sorular</Text>
+              </TouchableOpacity>
+            </View>
+
+          </View>
+        </View>
+        
+        <View style={{ height: 120 }} />
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  mainContainer: {
+    flex: 1,
+    backgroundColor: '#F5F7FA', // Very light gray background like reference
+  },
+  container: {
+    flex: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 25,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+  },
+
+  logoContainer: {
+    alignItems: 'center',
+  },
+  logoText: {
+    color: '#FFF',
+    fontSize: 28,
+    fontFamily: 'Poppins_700Bold',
+    letterSpacing: 1,
+    marginBottom: -5,
+  },
+  logoSubText: {
+    color: '#FFF',
+    fontSize: 8,
+    fontFamily: 'Poppins_600SemiBold',
+    opacity: 0.9,
+  },
+  content: {
+    marginTop: 15,
+  },
+  sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    paddingHorizontal: 20,
+    marginBottom: 12,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  sectionTitle: {
+    fontSize: 18,
+    fontFamily: 'Poppins_700Bold',
+    color: '#333',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  newsContainer: {
+    marginBottom: 20,
+  },
+  newsCard: {
+    width: 160,
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    marginRight: 15,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  newsImagePlaceholder: {
+    height: 100,
+    width: '100%',
+  },
+  newsTitle: {
+    padding: 12,
+    fontSize: 12,
+    fontFamily: 'Poppins_600SemiBold',
+    color: '#475569',
+    textAlign: 'center',
+  },
+  gridWrapper: {
+    paddingHorizontal: 15,
+    gap: 10,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  card3: {
+    flex: 1,
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    padding: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    minHeight: 100,
+  },
+  card2: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    padding: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    minHeight: 80,
+  },
+  card1: {
+    flexDirection: 'row',
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    padding: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  cardTextCentered: {
+    fontSize: 11,
+    fontFamily: 'Poppins_500Medium',
+    color: '#475569',
+    textAlign: 'center',
+    marginTop: 10,
+  },
+  cardTextLeft: {
+    fontSize: 12,
+    fontFamily: 'Poppins_500Medium',
+    color: '#475569',
+    flex: 1,
   },
 });
